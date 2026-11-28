@@ -1,6 +1,6 @@
 services:
   ollama-vulkan:
-    image: ollama/ollama:0.40.13
+    image: ollama/ollama:0.40.19
     container_name: ollama-vulkan
     restart: unless-stopped
     devices:
