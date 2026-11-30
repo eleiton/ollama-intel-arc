@@ -8,9 +8,13 @@ services:
     restart: unless-stopped
     devices:
       - /dev/dri:/dev/dri
+      - /dev/dxg:/dev/dxg
     volumes:
       - ollama-volume:/root/.ollama
       - sycl-cache-volume:/root/.cache
+      # WSL2 exposes the Arc GPU through dxg. Level Zero needs libdxcore.so
+      # and the Windows user-mode driver store, not just the lib directory.
+      - /usr/lib/wsl:/usr/lib/wsl:ro
     ports:
       - 11434:11434
     environment:
@@ -21,6 +25,7 @@ services:
       - SYCL_CACHE_PERSISTENT=1
       - SYCL_PI_LEVEL_ZERO_USE_IMMEDIATE_COMMANDLISTS=1
       - UR_L0_USE_IMMEDIATE_COMMANDLISTS=1
+      - LD_LIBRARY_PATH=/usr/lib/wsl/lib:/usr/lib/ollama:/usr/lib/ollama/sycl
 
       # Pass-through from .env — values match recommendation
       - OLLAMA_KEEP_ALIVE
