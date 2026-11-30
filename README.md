@@ -51,6 +51,32 @@ $ cd ollama-intel-arc
 $ cp .env.example .env
 ```
 
+### WSL2 Notice.
+If you use Intel Arc GPU through Windows' WSL2 subsystem, make sure you have GPU support enabled in .wslconfig for your profile:
+
+
+``` ~\.wslconfig  (windows)
+[wsl2]
+processors=?
+memory=?
+gpuSupport=true
+```
+
+``` /etc/wsl.conf
+...
+[gpu]
+enabled=true
+appendLibPath=true
+```
+
+In WSL distro, make sure you have Level Zero libraries installed and enabled:
+
+``` bash
+sudo apt update
+sudo apt install -y libze1 libze-intel-gpu1 libze-dev intel-ocloc
+```
+
+
 Then start Ollama + Open WebUI with the **native SYCL** backend (this builds the Ollama image locally the first time):
 ```bash
 $ podman compose -f docker-compose.ollama-sycl.yml up -d --build
